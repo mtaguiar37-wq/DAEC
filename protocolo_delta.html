@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Protocolo Delta — Standalone</title>
+  <style>
+    :root{--bg:#07070a;--accent:#00e6a8;--danger:#ff3b3b;--glass:rgba(255,255,255,0.04)}
+    html,body{height:100%;margin:0;font-family:Inter,Segoe UI,Roboto,system-ui,-apple-system,"Helvetica Neue",Arial}
+    body{background:linear-gradient(180deg,#050509 0%, #0a0a0f 60%);color:#e6eef6;display:flex;align-items:center;justify-content:center}
+    .card{width:min(920px,94vw);padding:36px;border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);box-shadow:0 10px 30px rgba(2,6,23,0.6);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,0.03)}
+    .header{display:flex;gap:24px;align-items:center}
+    .logo{width:110px;height:110px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--glass);border:1px solid rgba(255,255,255,0.03)}
+    .logo img{max-width:86px;max-height:86px;object-fit:contain}
+
+    .titles{flex:1}
+    .titles h1{margin:0;font-size:22px;letter-spacing:1px;color:var(--accent)}
+    .titles h2{margin:6px 0 0 0;font-size:18px;color:#cfeef1;font-weight:600}
+    .meta{margin-top:18px;display:flex;gap:14px;align-items:center}
+    .chip{padding:8px 12px;border-radius:999px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.02);font-weight:600;font-size:13px}
+
+    .grid{display:grid;grid-template-columns:1fr 320px;gap:20px;margin-top:22px}
+    .panel{padding:18px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.01),transparent);border:1px solid rgba(255,255,255,0.02)}
+
+    .status{font-size:20px;font-weight:700;display:flex;align-items:center;gap:12px}
+    .status .dot{width:12px;height:12px;border-radius:999px;background:var(--accent);box-shadow:0 0 10px rgba(0,230,168,0.28)}
+    .big{font-size:46px;font-weight:800;letter-spacing:2px;margin:6px 0}
+
+    .speed{font-size:32px;font-weight:800;color:#ffd59e}
+    .tracker{margin-top:12px;font-size:14px;color:#a7bcc6}
+
+    .footer{margin-top:18px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+    .btn{padding:10px 14px;border-radius:10px;border:0;background:rgba(255,255,255,0.03);color:inherit;font-weight:700}
+
+    /* small responsive */
+    @media (max-width:880px){
+      .grid{grid-template-columns:1fr}
+      .logo{display:none}
+    }
+
+    /* subtle scanline */
+    .scanline{position:relative;overflow:hidden}
+    .scanline:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 0%, rgba(255,255,255,0.015) 50%, transparent 100%);pointer-events:none;mix-blend-mode:overlay}
+
+    /* typewriter animation for PROTOCOLO DELTA ATIVO */
+    .blink{animation:blink 1s steps(2,end) infinite}
+    @keyframes blink{50%{opacity:0}}
+
+    .glow{animation:glowPulse 2s infinite}
+    @keyframes glowPulse{0%{text-shadow:0 0 6px rgba(0,230,168,0.18)}50%{text-shadow:0 0 18px rgba(0,230,168,0.25)}100%{text-shadow:0 0 6px rgba(0,230,168,0.18)}}
+
+    /* small card image */
+    .unit-img{width:100%;height:190px;border-radius:8px;background:linear-gradient(90deg,#071014,#081821);display:flex;align-items:center;justify-content:center;color:#6ba2b6;border:1px dashed rgba(255,255,255,0.03)}
+  </style>
+</head>
+<body>
+  <main class="card scanline" role="main">
+    <div class="header">
+      <div class="logo" aria-hidden>
+        <!-- placeholder logo; replace with your image -->
+        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='86' height='86' viewBox='0 0 100 100'><rect fill='%2300140f' width='100' height='100' rx='12'/><text x='50' y='55' font-size='28' font-family='Arial' fill='%2300e6a8' text-anchor='middle'>Δ</text></svg>" alt="Unidade Delta" />
+      </div>
+      <div class="titles">
+        <h1>INICIANDO PROTOCOLO DELTA</h1>
+        <h2>POLÍCIA MILITAR DA CAPITAL — UNIDADE DELTA • PROTOCOLO DE ACOMPANHAMENTO</h2>
+        <div class="meta">
+          <div class="chip">RASTREAMENTO ATIVO</div>
+          <div class="chip">STATUS: <strong style="margin-left:8px;color:var(--accent)">DELTA</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <section class="panel">
+        <div class="status"><span class="dot"></span> PROTOCOLO DELTA ATIVO <span class="blink">✅</span></div>
+        <div class="big glow">VELOCIDADE &gt; 180 KM/H</div>
+        <div class="tracker">Hora: <strong id="time">--:--:--</strong> · Local: <span id="loc">Desconhecido</span></div>
+
+        <div style="margin-top:18px;font-size:14px;color:#cfe6ee">Observações: mantenha comunicação em canal seguro. Todas as unidades responsáveis por atualização de posição.</div>
+
+        <div class="footer">
+          <div style="font-size:13px;color:#9fb7bf">Protocolo v1.0 • Delta</div>
+          <div>
+            <button class="btn" id="toggle">SIMULAR MOVIMENTO</button>
+            <button class="btn" id="reset">RESET</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel">
+        <div class="unit-img" id="unitImg">[ Unidade Delta ]</div>
+
+        <div style="margin-top:12px;display:flex;gap:8px;flex-direction:column">
+          <div class="chip">CANAL DE RÁDIO: POLICIADAE</div>
+          <div class="chip">CÓDIGO: 0</div>
+          <div style="margin-top:8px;font-size:13px;color:#98bdc6">Última atualização: <span id="updated">—</span></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    const timeEl = document.getElementById('time');
+    const updatedEl = document.getElementById('updated');
+    const locEl = document.getElementById('loc');
+    const toggle = document.getElementById('toggle');
+    const reset = document.getElementById('reset');
+
+    let sim = false;
+    let speed = 185;
+    let lat = -23.55, lon = -46.63; // placeholder São Paulo
+
+    function updateClock(){
+      const d = new Date();
+      timeEl.textContent = d.toLocaleTimeString();
+      updatedEl.textContent = d.toLocaleString();
+    }
+    setInterval(updateClock,1000);
+    updateClock();
+
+    function updateLocation(){
+      locEl.textContent = `${lat.toFixed(4)}, ${lon.toFixed(4)}`;
+    }
+    updateLocation();
+
+    toggle.addEventListener('click', ()=>{
+      sim = !sim;
+      toggle.textContent = sim ? 'PAUSAR SIMULAÇÃO' : 'SIMULAR MOVIMENTO';
+      if(sim) moveLoop();
+    });
+    reset.addEventListener('click', ()=>{speed=185;lat=-23.55;lon=-46.63;updateLocation();});
+
+    function moveLoop(){
+      if(!sim) return;
+      // crude movement
+      lat += (Math.random()-0.5)*0.01;
+      lon += (Math.random()-0.5)*0.01;
+      speed += (Math.random()-0.5)*2;
+      document.querySelector('.big').textContent = `VELOCIDADE > ${Math.round(Math.abs(speed))} KM/H`;
+      updateLocation();
+      setTimeout(moveLoop, 1200);
+    }
+  </script>
+</body>
+</html>
